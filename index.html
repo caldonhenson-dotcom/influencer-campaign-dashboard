@@ -1244,8 +1244,8 @@
         };
         
         // ============ INITIALIZE ============
-        function init() {
-            loadFallbackData();
+        async function init() {
+            await loadFromSupabase();
             render();
             document.getElementById('searchInput').addEventListener('input', (e) => {
                 appState.searchTerm = e.target.value;
