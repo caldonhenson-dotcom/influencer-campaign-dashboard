@@ -1253,6 +1253,12 @@
             });
         }
         
+        // ____________ SUPABASE CLIENT ____________
+        const _sb = window.supabase.createClient(
+            'https://lwwshvpwxcalvgatceji.supabase.co',
+            'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx3d3NodnB3eGNhbHZnYXRjZWppIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzE0MDYwMTksImV4cCI6MjA4Njk4MjAxOX0.lT-Imt1qhWTBjuXYR_mcZqDWqI46kAjsi3kj8UJQunA'
+        );
+
         async function loadFromSupabase() {
             try {
                 const { data, error } = await _sb.from('noted_aromas_creators').select('*').order('rank');
